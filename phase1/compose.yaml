@@ -1,4 +1,12 @@
 services:
+  collecteur:
+    build: ./collecteur
+    env_file:
+      - .env
+      - collecteur/.env
+    depends_on:
+      - db
+
   db:
     image: postgres:17
     environment:
