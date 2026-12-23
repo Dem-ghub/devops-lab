@@ -5,7 +5,8 @@ services:
       - .env
       - collecteur/.env
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     image: postgres:17
@@ -15,6 +16,11 @@ services:
       POSTGRES_DB: macro
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U collecteur -d macro"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
 
 volumes:
   pgdata:
